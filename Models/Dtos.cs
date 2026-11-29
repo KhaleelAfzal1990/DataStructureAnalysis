@@ -74,6 +74,8 @@ namespace DSALabsApi.Models
     {
         public int[] Array { get; set; } = System.Array.Empty<int>();
         public bool Descending { get; set; } = false;
+        public string Strategy { get; set; } = "Last"; // First, Last, MedianOfThree, Random
+    
     }
 
     // Result object to capture the stats required by the lab
@@ -99,4 +101,43 @@ namespace DSALabsApi.Models
     public class DeleteStudentRequest { public int RollNumber { get; set; }
 
     }
+
+public class QuickSelectRequest
+{
+    public int[] Array { get; set; } = [];
+    public int K { get; set; } // 1-based
+}
+public class SortResponse
+{
+    public int[] OriginalArray { get; set; } = [];
+    public int[] SortedArray { get; set; } = [];
+    public int Comparisons { get; set; }
+    public int Swaps { get; set; }
+    public int MaxRecursionDepth { get; set; }
+    public List<string> PartitionLog { get; set; } = [];
+    public string Strategy { get; set; } = "";
+}
+
+public class QuickSelectResponse
+{
+    public int[] OriginalArray { get; set; } = [];
+    public int K { get; set; }
+    public int KthSmallest { get; set; }
+    public List<string> PartitionLog { get; set; } = [];
+}
+
+public class PerformanceRequest
+{
+    public int[] Sizes { get; set; } = [1000, 5000, 10000];
+}
+
+public class PerformanceResult
+{
+    public string Algorithm { get; set; } = "";
+    public string Dataset { get; set; } = "";
+    public int Size { get; set; }
+    public long TimeMs { get; set; }
+    public int Comparisons { get; set; }
+}
+
 }
