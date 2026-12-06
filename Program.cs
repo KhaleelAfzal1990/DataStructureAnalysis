@@ -1,5 +1,6 @@
 
 using DSALabsApi.Services;
+using Microsoft.OpenApi.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -13,17 +14,43 @@ builder.Services.AddOpenApi();
 // Controllers
 builder.Services.AddControllers();
 
+// Authorization
+builder.Services.AddAuthorization();
+
 // =====================================================
-// 2. Register Array and Student services
+// 2. Configure CORS
+// =====================================================
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowFrontend", policy =>
+    {
+        policy
+            .WithOrigins(
+                "http://localhost:4200",
+                "https://localhost:4200",
+                "http://localhost:3000",
+                "https://localhost:3000",
+                "http://localhost:8100",
+                "https://localhost:8100"
+            )
+            .AllowAnyHeader()
+            .AllowAnyMethod();
+    });
+});
+
+// =====================================================
+// 3. Register Array and Student services
 // =====================================================
 
 // Array Operations (capacity = 15)
-builder.Services.AddSingleton<ArrayOperations>(sp => new ArrayOperations(15));
+builder.Services.AddSingleton<ArrayOperations>(
+    sp => new ArrayOperations(15));
 
 builder.Services.AddSingleton<StudentManager>();
 
 // =====================================================
-// 3. Register Mathematical and Analysis services
+// 4. Register Mathematical and Analysis services
 // =====================================================
 
 builder.Services.AddSingleton<FactorialService>();
@@ -32,7 +59,7 @@ builder.Services.AddSingleton<TimingService>();
 builder.Services.AddSingleton<BigOAnalysisService>();
 
 // =====================================================
-// 4. Register Linked List services
+// 5. Register Linked List services
 // =====================================================
 
 builder.Services.AddSingleton<SinglyLinkedList>();
@@ -40,7 +67,7 @@ builder.Services.AddSingleton<DoublyLinkedList>();
 builder.Services.AddSingleton<CircularLinkedList>();
 
 // =====================================================
-// 5. Register Sorting services
+// 6. Register Sorting services
 // =====================================================
 
 builder.Services.AddSingleton<SortService>();
@@ -54,56 +81,97 @@ builder.Services.AddSingleton<PerformanceService>();
 builder.Services.AddSingleton<StableSortService>();
 
 // =====================================================
-// 6. Register Recursion and Stack/Queue services
+// 7. Register Recursion and Stack/Queue services
 // =====================================================
 
 builder.Services.AddSingleton<RecursionService>();
 builder.Services.AddSingleton<ParenthesesChecker>();
 
-// ArrayQueue - FIXED (Constructor requires capacity)
-builder.Services.AddSingleton<ArrayQueue>(sp => new ArrayQueue(10));
 
-// ArrayStack
-builder.Services.AddSingleton<ArrayStack>(sp => new ArrayStack(10));
+builder.Services.AddSingleton<BinarySearchTreeService>();
+builder.Services.AddSingleton<AvlTreeServices>();
+
+// ArrayQueue (capacity = 10)
+builder.Services.AddSingleton<ArrayQueue>(
+    sp => new ArrayQueue(10));
+
+// ArrayStack (capacity = 10)
+builder.Services.AddSingleton<ArrayStack>(
+    sp => new ArrayStack(10));
 
 // =====================================================
-// 7. Register Swagger services
+// 8. Configure Swagger
 // =====================================================
 
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+
+builder.Services.AddSwaggerGen(options =>
+{
+    options.SwaggerDoc("v1", new OpenApiInfo
+    {
+        Title = "DSA Labs API",
+        Version = "v1",
+        Description = "Data Structures and Algorithms API"
+    });
+});
 
 // =====================================================
-// 8. Build application
+// 9. Build application
 // =====================================================
 
 var app = builder.Build();
 
 // =====================================================
-// 9. Configure HTTP request pipeline
+// 10. Configure HTTP request pipeline
 // =====================================================
 
+// Swagger and OpenAPI
 if (app.Environment.IsDevelopment())
 {
-    // OpenAPI endpoint
     app.MapOpenApi();
 
-    // Swagger middleware
-    app.UseSwagger();
-    app.UseSwaggerUI();
+    app.UseSwagger(options =>
+    {
+        options.PreSerializeFilters.Add((swaggerDoc, request) =>
+        {
+            swaggerDoc.Servers = new List<OpenApiServer>
+            {
+                new OpenApiServer
+                {
+                    Url = $"{request.Scheme}://{request.Host.Value}"
+                }
+            };
+        });
+    });
+
+    app.UseSwaggerUI(options =>
+    {
+        options.SwaggerEndpoint(
+            "/swagger/v1/swagger.json",
+            "DSA Labs API V1");
+
+        options.RoutePrefix = "swagger";
+    });
 }
 
-// HTTPS
-app.UseHttpsRedirection();
+// HTTPS redirection in non-development environments.
+// During local HTTP development, avoid unwanted redirects.
+if (!app.Environment.IsDevelopment())
+{
+    app.UseHttpsRedirection();
+}
+
+// CORS
+app.UseCors("AllowFrontend");
 
 // Authorization
 app.UseAuthorization();
 
-// Map controllers
+// Controllers
 app.MapControllers();
 
 // =====================================================
-// 10. Weather Forecast API
+// 11. Weather Forecast API
 // =====================================================
 
 var summaries = new[]
@@ -135,16 +203,20 @@ app.MapGet("/weatherforecast", () =>
 .WithName("GetWeatherForecast");
 
 // =====================================================
-// 11. Run application
+// 12. Run application
 // =====================================================
 
 app.Run();
 
 // =====================================================
-// 12. WeatherForecast record
+// 13. WeatherForecast record
 // =====================================================
 
-record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
+record WeatherForecast(
+    DateOnly Date,
+    int TemperatureC,
+    string? Summary)
 {
-    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
+    public int TemperatureF =>
+        32 + (int)(TemperatureC / 0.5556);
 }
