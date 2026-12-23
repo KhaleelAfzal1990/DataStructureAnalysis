@@ -1,140 +1,40 @@
-Data Structure Analysis
+# Week 10 - Binary Search Tree & AVL Tree (C#)
 
-A beginner-friendly Data Structures and Algorithms project built with C# and .NET. This repository contains practical implementations, examples, notes, and lab exercises for understanding fundamental data structures and their operations.
+## Contents
+- `Week10_BST_AVL.csproj` - Visual Studio / .NET 8 console project.
+- `src/Program.cs` - Tasks 01-04: BST operations, deletion, AVL insertion, all four rotations and balance checks.
+- `LeetCode/LeetCodeSolutions.cs` - reference implementations for LeetCode #700, #98 and #110.
+- `Reports/Lab_Report.docx` - editable lab report.
 
-📚 Topics Covered
+## Run in Visual Studio
+1. Extract this ZIP file.
+2. Open `Week10_BST_AVL.csproj` in Visual Studio 2022 (with .NET 8 SDK installed).
+3. Set the project as Startup Project if prompted.
+4. Press `Ctrl + F5` or click **Start Without Debugging**.
+5. Select a task from the console menu. Choose `5` to run all demonstrations.
 
-Arrays
+You can also run from a terminal in the project folder:
+```bash
+dotnet run
+```
 
-Array Operations
+## GitHub upload
+1. Create a new empty repository on GitHub (for example `Week10-BST-AVL`).
+2. Extract the ZIP and open a terminal in the extracted folder.
+3. Run:
+```bash
+git init
+git add .
+git commit -m "Complete Week 10 BST and AVL lab"
+git branch -M main
+git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
+git push -u origin main
+```
+Replace the remote URL with the repository URL provided by your instructor. Do not upload `bin/` or `obj/` folders if Visual Studio creates them.
 
-Data Structures
-
-Data Structures and Algorithms (DSA)
-
-C# Data Structures
-
-.NET
-
-Algorithm Analysis
-
-CRUD Operations
-
-Searching
-
-Sorting
-
-Object-Oriented Programming (OOP)
-
-Clean Code
-
-Programming Lab Exercises
-
-🗂️ Project Structure
-DataStructureAnalysis/
-│
-├── Controllers/
-│   └── Application controllers and logic
-│
-├── Models/
-│   └── Data models and classes
-│
-├── Notes/
-│   └── Data structure notes and learning material
-│
-├── Properties/
-│   └── Project configuration
-│
-├── Services/
-│   └── Business logic and data structure operations
-│
-├── DSA LabsApi.csproj
-└── .gitignore
-
-🚀 Current Work
-
-The repository currently focuses on Arrays and related operations.
-
-The Array Lab demonstrates how arrays can be used and manipulated in a C# application while following a structured project architecture.
-
-Future topics can include:
-
-Linked Lists
-
-Stacks
-
-Queues
-
-Hash Tables
-
-Trees
-
-Binary Search Trees
-
-Graphs
-
-Recursion
-
-Searching Algorithms
-
-Sorting Algorithms
-
-Time and Space Complexity
-
-🛠️ Technologies
-
-C#
-
-.NET
-
-ASP.NET Core
-
-Git
-
-GitHub
-
-Visual Studio / VS Code
-
-🎯 Learning Objectives
-
-This project is designed to help learners:
-
-Understand fundamental data structures.
-
-Implement data structures using C#.
-
-Practice common data structure operations.
-
-Understand algorithmic thinking.
-
-Analyze basic time and space complexity.
-
-Organize a .NET project using Controllers, Models, and Services.
-
-Build practical DSA lab exercises.
-
-📖 Data Structures & Algorithms
-
-Data Structures and Algorithms (DSA) are fundamental concepts in computer science and software development. This repository provides hands-on examples that make it easier to understand how different data structures work and when they can be used.
-
-Each topic can be expanded with:
-
-Concept → Implementation → Operations → Complexity → Examples
-
-🔍 Keywords
-
-Data Structures Algorithms DSA C# .NET ASP.NET Core Arrays Array Operations Searching Sorting Linked List Stack Queue Tree Graph Hash Table Recursion Time Complexity Space Complexity OOP Programming Computer Science DSA Lab C# Projects GitHub
-
-👨‍💻 Author
-
-Khaleel Afzal
-
-This repository is created for learning, practicing, and documenting Data Structures and Algorithms using C#/.NET.
-
-⭐ Contributing
-
-This is primarily a learning project. Suggestions, improvements, examples, and additional DSA implementations are welcome.
-
-📄 License
-
-This project currently does not specify a license.
+## Notes
+- Duplicate keys are ignored in both trees.
+- BST average-case operations are O(log n), worst-case O(n) when the tree becomes skewed.
+- AVL search/insert are O(log n); a rotation itself is O(1).
+- The LeetCode file is a study/reference file. Submit each solution separately in the matching LeetCode problem editor; LeetCode supplies its own `TreeNode` definition, so do not paste the extra `TreeNode` class there.
+- Run and understand the code, then capture your own execution screenshots and Accepted LeetCode screenshots. The PDF requires those as evidence where requested.
