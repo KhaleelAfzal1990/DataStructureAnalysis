@@ -2,6 +2,7 @@
 using DSALabsApi.Services;
 using Microsoft.OpenApi.Models;
 
+
 var builder = WebApplication.CreateBuilder(args);
 
 // =====================================================
@@ -90,6 +91,9 @@ builder.Services.AddSingleton<ParenthesesChecker>();
 
 builder.Services.AddSingleton<BinarySearchTreeService>();
 builder.Services.AddSingleton<AvlTreeServices>();
+
+
+builder.Services.AddSingleton<RedBlackTreeService>();
 
 // ArrayQueue (capacity = 10)
 builder.Services.AddSingleton<ArrayQueue>(
